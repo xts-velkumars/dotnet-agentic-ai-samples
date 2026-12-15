@@ -1,0 +1,27 @@
+name: tools-mcp-skills
+
+on:
+  push:
+    branches: [main]
+    paths: ["samples/tools-mcp-skills/**", ".github/workflows/tools-mcp-skills.yml"]
+  pull_request:
+    paths: ["samples/tools-mcp-skills/**", ".github/workflows/tools-mcp-skills.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: samples/tools-mcp-skills
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: samples/tools-mcp-skills/global.json
+      - run: dotnet restore
+      - run: dotnet build --no-restore --configuration Release
+      - run: dotnet test --no-build --configuration Release
+      - run: dotnet list package --vulnerable --include-transitive
