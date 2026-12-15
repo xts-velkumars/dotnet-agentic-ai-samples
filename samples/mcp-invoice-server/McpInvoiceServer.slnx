@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/InvoiceMcp/InvoiceMcp.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/InvoiceMcp.Tests/InvoiceMcp.Tests.csproj" />
+  </Folder>
+</Solution>
