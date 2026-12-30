@@ -14,7 +14,7 @@ Companion code for the article **Tool calling, MCP or Skills: choosing the right
 
 | Component | Version |
 | --- | --- |
-| .NET | 10.0 (LTS) |
+| .NET | 11.0 (SDK 11.0.100 or later) |
 | Microsoft Agent Framework (`Microsoft.Agents.AI`) | 1.29.0 |
 | Microsoft.Extensions.AI | 11.1.0 |
 | ModelContextProtocol (C# SDK) | 2.4.1 |
