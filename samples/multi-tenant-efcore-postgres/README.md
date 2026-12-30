@@ -15,7 +15,7 @@ The tests attack each layer on its own, so you can see what each one stops.
 
 ## Run the tests
 
-You need the .NET 10 SDK and Docker. Testcontainers starts PostgreSQL for you.
+You need the .NET 11 SDK and Docker. Testcontainers starts PostgreSQL for you.
 
 ```bash
 dotnet test
