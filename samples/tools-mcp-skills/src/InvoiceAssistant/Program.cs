@@ -48,15 +48,23 @@ async Task ChatAsync(string[] chatArgs)
         _ => new AssistantSetup(ToolSource.McpFiltered, true),
     };
 
-    // Any OpenAI-compatible endpoint: OpenAI, Azure OpenAI or Foundry (v1 API), or a local model.
+    // OpenAI, Azure OpenAI or Foundry (v1 API), or any OpenAI-compatible server.
     var endpoint = Environment.GetEnvironmentVariable("OPENAI_BASE_URL");
     var apiKey = Environment.GetEnvironmentVariable("OPENAI_API_KEY")
         ?? throw new InvalidOperationException("Set OPENAI_API_KEY (and OPENAI_BASE_URL for Azure or a local model).");
-    var model = Environment.GetEnvironmentVariable("OPENAI_MODEL") ?? "gpt-5-mini";
+    var model = Environment.GetEnvironmentVariable("OPENAI_MODEL") ?? "gpt-6.1-terra";
 
     var openAi = new OpenAIClient(new ApiKeyCredential(apiKey),
         endpoint is null ? new OpenAIClientOptions() : new OpenAIClientOptions { Endpoint = new Uri(endpoint) });
-    IChatClient chatClient = openAi.GetChatClient(model).AsIChatClient();
+
+    // Current OpenAI models only support tool calling through the Responses API, so it is the default.
+    // Set OPENAI_API=chat for servers that only offer Chat Completions.
+    // The Responses client is still marked experimental (OPENAI001) in OpenAI 2.15 and Microsoft.Extensions.AI.OpenAI 11.1.
+#pragma warning disable OPENAI001
+    IChatClient chatClient = Environment.GetEnvironmentVariable("OPENAI_API") is "chat"
+        ? openAi.GetChatClient(model).AsIChatClient()
+        : openAi.GetResponsesClient().AsIChatClient(model);
+#pragma warning restore OPENAI001
 
     var agent = await AssistantFactory.CreateAsync(chatClient, setup, ledger, mcp.Client);
     var session = await agent.CreateSessionAsync();
@@ -64,7 +72,14 @@ async Task ChatAsync(string[] chatArgs)
     Console.WriteLine($"Invoice assistant ({setup}). Try: Draft a payment reminder for Northwind Traders. Empty line to quit.");
     while (Console.ReadLine() is { Length: > 0 } input)
     {
-        var response = await agent.RunAsync(input, session);
-        Console.WriteLine($"\n{response.Text}\n");
+        try
+        {
+            var response = await agent.RunAsync(input, session);
+            Console.WriteLine($"\n{response.Text}\n");
+        }
+        catch (ClientResultException ex)
+        {
+            Console.WriteLine($"\nThe model endpoint returned an error: {ex.Message}\n");
+        }
     }
 }
