@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/bench/">
+    <Project Path="bench/TenantInvoices.Bench/TenantInvoices.Bench.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/TenantInvoices/TenantInvoices.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TenantInvoices.Tests/TenantInvoices.Tests.csproj" />
+  </Folder>
+</Solution>

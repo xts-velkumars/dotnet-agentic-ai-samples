@@ -1,0 +1,32 @@
+name: multi-tenant-efcore-postgres
+
+on:
+  push:
+    branches: [main]
+    paths: ["samples/multi-tenant-efcore-postgres/**", ".github/workflows/multi-tenant-efcore-postgres.yml"]
+  pull_request:
+    paths: ["samples/multi-tenant-efcore-postgres/**", ".github/workflows/multi-tenant-efcore-postgres.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        postgres: ["postgres:18", "postgres:19"]
+    defaults:
+      run:
+        working-directory: samples/multi-tenant-efcore-postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: samples/multi-tenant-efcore-postgres/global.json
+      - run: dotnet restore
+      - run: dotnet build --no-restore --configuration Release
+      - run: dotnet test --no-build --configuration Release
+        env:
+          POSTGRES_IMAGE: ${{ matrix.postgres }}
+      - run: dotnet list package --vulnerable --include-transitive

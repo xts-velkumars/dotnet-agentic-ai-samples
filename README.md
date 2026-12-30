@@ -8,12 +8,14 @@ Practical, tested .NET samples for building AI agent integrations the way you wo
 | --- | --- | --- |
 | [mcp-invoice-server](samples/mcp-invoice-server) | A multi-tenant MCP server with OAuth scopes per tool, tenant isolation from the access token, and human confirmation for destructive actions using Multi Round-Trip Requests | .NET 10, ASP.NET Core, MCP C# SDK 2.4.1 |
 | [tools-mcp-skills](samples/tools-mcp-skills) | One invoice feature built as function tools, an MCP server and an Agent Skill, with a token count of what each one adds to the model's context | .NET 10, Microsoft Agent Framework 1.29.0, MCP C# SDK 2.4.1 |
+| [multi-tenant-efcore-postgres](samples/multi-tenant-efcore-postgres) | Tenant isolation for the data behind your APIs and agents: EF Core query filters and PostgreSQL row-level security, attacked separately and measured | .NET 10, EF Core 10.0.16, PostgreSQL 18 and 19 |
 
 More samples (agent orchestration, RAG, approval workflows) will follow.
 
 ## Requirements
 
 - .NET 10 SDK
+- Docker, for the PostgreSQL sample's tests and benchmark
 - For the HTTP samples, an OAuth 2.0 / OpenID Connect identity provider (the samples use Microsoft Entra ID claim names)
 
 ## Contributing
