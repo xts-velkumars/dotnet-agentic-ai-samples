@@ -42,14 +42,21 @@ Token counts depend on the tokenizer and on your tool descriptions, so compare t
 
 ## Run it with a model
 
-Any OpenAI-compatible endpoint works: OpenAI, Azure OpenAI or Microsoft Foundry through the v1 API, or a local model server.
+The chat mode uses the OpenAI .NET client. Current OpenAI models, such as the default `gpt-6.1-terra`, support tool calling only through the **Responses API**, so that is what the sample uses unless you say otherwise.
 
 ```bash
 export OPENAI_API_KEY=...
-export OPENAI_BASE_URL=https://<your-resource>.openai.azure.com/openai/v1/   # omit for OpenAI
-export OPENAI_MODEL=<model or deployment name>                                # default gpt-5-mini
+export OPENAI_MODEL=<model or deployment name>   # default gpt-6.1-terra
 dotnet run --project src/InvoiceAssistant -- chat mcp-skill
 ```
+
+| Endpoint | Settings |
+| --- | --- |
+| OpenAI | `OPENAI_API_KEY` only |
+| Azure OpenAI or Microsoft Foundry (v1 API) | `OPENAI_BASE_URL=https://<your-resource>.openai.azure.com/openai/v1/` and `OPENAI_MODEL=<deployment name>` |
+| A server that only offers Chat Completions, such as many local model servers | `OPENAI_BASE_URL=<server>/v1` and `OPENAI_API=chat` |
+
+On Windows PowerShell, use `$env:OPENAI_API_KEY = "..."` instead of `export`.
 
 Other modes: `functions`, `mcp`, `mcp-filtered`, `skill`. Then ask: *Draft a payment reminder for Northwind Traders.*
 
